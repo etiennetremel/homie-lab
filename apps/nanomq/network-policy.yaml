@@ -1,0 +1,30 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: nanomq
+  namespace: nanomq
+spec:
+  endpointSelector:
+    matchLabels:
+      app: nanomq
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8883"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: influxdb
+            app: telegraf
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: homeassistant
+            app: homeassistant
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: n8n
+            app: n8n
+      toPorts:
+        - ports:
+            - port: "1883"
+              protocol: TCP

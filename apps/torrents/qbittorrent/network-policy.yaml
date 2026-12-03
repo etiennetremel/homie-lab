@@ -1,0 +1,27 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: qbittorrent
+  namespace: torrents
+spec:
+  endpointSelector:
+    matchLabels:
+      app: qbittorrent
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: torrents
+            app: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: torrents
+            app: sonarr
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

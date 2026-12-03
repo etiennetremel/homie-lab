@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: influxdb-explorer
+  namespace: influxdb
+spec:
+  endpointSelector:
+    matchLabels:
+      app: influxdb-explorer
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

@@ -35,5 +35,9 @@ gatewayAPI:
   enabled: true
   gatewayClass:
     create: "true"
-envoy:
+hubble:
   enabled: true
+  relay:
+    enabled: true
+  ui:
+    enabled: true

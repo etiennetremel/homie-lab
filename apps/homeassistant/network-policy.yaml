@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: homeassistant
+  namespace: homeassistant
+spec:
+  endpointSelector:
+    matchLabels:
+      app: homeassistant
+  ingress:
+    - fromEntities:
+        - ingress
+        - world
+      toPorts:
+        - ports:
+            - port: "8123"
+              protocol: TCP

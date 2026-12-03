@@ -1,0 +1,27 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: jackett
+  namespace: torrents
+spec:
+  endpointSelector:
+    matchLabels:
+      app: jackett
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "9117"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: torrents
+            app: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: torrents
+            app: sonarr
+      toPorts:
+        - ports:
+            - port: "9117"
+              protocol: TCP

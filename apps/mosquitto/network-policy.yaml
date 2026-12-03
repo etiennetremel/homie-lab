@@ -1,0 +1,42 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mosquitto
+  namespace: mosquitto
+spec:
+  endpointSelector:
+    matchLabels:
+      app: mosquitto
+  ingress:
+    - fromEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "1883"
+              protocol: TCP
+            - port: "8883"
+              protocol: TCP
+            - port: "9001"
+              protocol: TCP
+            - port: "9443"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: influxdb
+            app: telegraf
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: homeassistant
+            app: homeassistant
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: n8n
+            app: n8n
+      toPorts:
+        - ports:
+            - port: "1883"
+              protocol: TCP
+            - port: "8883"
+              protocol: TCP
+            - port: "9001"
+              protocol: TCP
+            - port: "9443"
+              protocol: TCP

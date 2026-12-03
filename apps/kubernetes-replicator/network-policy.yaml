@@ -1,0 +1,9 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: kubernetes-replicator
+  namespace: kubernetes-replicator
+spec:
+  endpointSelector: {}
+  ingress:
+    - {}

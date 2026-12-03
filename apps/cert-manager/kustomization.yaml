@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml
+  - network-policy.yaml
   - ./letsencrypt-staging.yaml
   - ./letsencrypt-production.yaml
   - ./wildcard-certificate.yaml

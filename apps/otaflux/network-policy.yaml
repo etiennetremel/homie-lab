@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: otaflux
+  namespace: otaflux
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: otaflux
+      app.kubernetes.io/instance: otaflux
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

@@ -8,7 +8,7 @@ spec:
       sectionName: https
       namespace: gateway
   hostnames:
-    - harbor.homie.e10n.me
+    - n8n.homie.e10n.me
   rules:
     - backendRefs:
         - name: n8n

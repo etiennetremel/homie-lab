@@ -1,0 +1,18 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: flaresolverr
+  namespace: torrents
+spec:
+  endpointSelector:
+    matchLabels:
+      app: flaresolverr
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: torrents
+            app: jackett
+      toPorts:
+        - ports:
+            - port: "8191"
+              protocol: TCP

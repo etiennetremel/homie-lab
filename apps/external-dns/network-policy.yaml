@@ -1,0 +1,11 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: external-dns
+  namespace: external-dns
+spec:
+  endpointSelector:
+    matchLabels:
+      app: external-dns
+  ingress:
+    - {}

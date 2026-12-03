@@ -102,6 +102,10 @@ kustomize build --enable-helm clusters/homie | kubectl apply -f - --server-side=
 Notes: while formatting the disk on the first run, the associated pod will stay in a
 ContainerCreating state for a while depending on the disk size.
 
+Application ingress is restricted by Cilium network policies. See
+[network policies](docs/network-policies.md) for allowed traffic, infrastructure
+exceptions, validation and staged rollout instructions before deploying.
+
 ## Secret management
 
 This repository uses [age][age] for encrypting secrets that are stored in the

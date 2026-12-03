@@ -19,7 +19,7 @@ machine:
 
   certSANs:
     - 192.168.110.254
-    - 2001:1c08:10f:3c03:4a21:bff:fe60:ee00
+    - 2001:1c00:ed9a:9103:4a21:bff:fe60:ee00
 
   kubelet:
     extraArgs:
@@ -53,7 +53,7 @@ cluster:
   apiServer:
     certSANs:
       - 192.168.110.254
-      - 2001:1c08:10f:3c03:4a21:bff:fe60:ee00
+      - 2001:1c00:ed9a:9103:4a21:bff:fe60:ee00
 
   # install metrics-server
   extraManifests:

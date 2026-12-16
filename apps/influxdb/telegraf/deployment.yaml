@@ -10,7 +10,7 @@ spec:
       serviceAccountName: telegraf
       containers:
         - name: telegraf
-          image: telegraf:1.40.4-alpine
+          image: telegraf:1.41.0-alpine
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:

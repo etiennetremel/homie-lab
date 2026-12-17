@@ -4,7 +4,7 @@ lockfile = true
 [tools]
 age = "1.4.0"
 helm = "4.3.3"
-kubectl = "1.37.4"
+kubectl = "1.38.0"
 kustomize = "5.8.3"
 talos = "1.14.8"
 

@@ -6,7 +6,7 @@ age = "1.4.0"
 helm = "4.3.3"
 kubectl = "1.37.4"
 kustomize = "5.8.3"
-talos = "1.14.8"
+talos = "1.15.0"
 
 [env]
 HELM_REGISTRY_CONFIG = "{{ env.HOME }}/Library/Preferences/helm/registry/config.json"
